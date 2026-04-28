@@ -1,0 +1,20 @@
+spring:
+  main:
+    web-application-type: none
+
+  ai:
+    mcp:
+      server:
+        stdio: true
+        name: kairos-neo4j
+        version: 0.0.1
+
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: password123
+
+logging:
+  pattern:
+    console:

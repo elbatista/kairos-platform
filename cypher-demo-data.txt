@@ -1,0 +1,453 @@
+MATCH (n)
+DETACH DELETE n;
+
+CREATE CONSTRAINT customer_id_unique IF NOT EXISTS
+FOR (c:Customer)
+REQUIRE c.id IS UNIQUE;
+
+CREATE CONSTRAINT subscription_id_unique IF NOT EXISTS
+FOR (s:Subscription)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT service_id_unique IF NOT EXISTS
+FOR (s:Service)
+REQUIRE s.id IS UNIQUE;
+
+CREATE CONSTRAINT device_id_unique IF NOT EXISTS
+FOR (d:Device)
+REQUIRE d.id IS UNIQUE;
+
+CREATE CONSTRAINT incident_id_unique IF NOT EXISTS
+FOR (i:Incident)
+REQUIRE i.id IS UNIQUE;
+
+CREATE CONSTRAINT ticket_id_unique IF NOT EXISTS
+FOR (t:SupportTicket)
+REQUIRE t.id IS UNIQUE;
+
+CREATE CONSTRAINT tower_id_unique IF NOT EXISTS
+FOR (t:CellTower)
+REQUIRE t.id IS UNIQUE;
+
+CREATE CONSTRAINT router_id_unique IF NOT EXISTS
+FOR (r:Router)
+REQUIRE r.id IS UNIQUE;
+
+CREATE CONSTRAINT datacenter_id_unique IF NOT EXISTS
+FOR (d:DataCenter)
+REQUIRE d.id IS UNIQUE;
+
+CREATE INDEX customer_name_index IF NOT EXISTS
+FOR (c:Customer)
+ON (c.name);
+
+CREATE INDEX service_name_index IF NOT EXISTS
+FOR (s:Service)
+ON (s.name);
+
+CREATE INDEX incident_status_index IF NOT EXISTS
+FOR (i:Incident)
+ON (i.status);
+
+CREATE
+    (swisscom:Operator {
+        id: 'op-swisscom',
+        name: 'Swisscom',
+        country: 'Switzerland',
+        headquarters: 'Ittigen'
+    }),
+
+    (zurich:City {
+        name: 'Zurich',
+        canton: 'ZH'
+    }),
+    (geneva:City {
+        name: 'Geneva',
+        canton: 'GE'
+    }),
+    (lugano:City {
+        name: 'Lugano',
+        canton: 'TI'
+    }),
+    (basel:City {
+        name: 'Basel',
+        canton: 'BS'
+    }),
+
+    (alice:Customer {
+        id: 'cust-001',
+        name: 'Alice Müller',
+        type: 'Residential',
+        segment: 'Consumer',
+        churnRisk: 'LOW',
+        monthlySpendChf: 89.90
+    }),
+    (bob:Customer {
+        id: 'cust-002',
+        name: 'Bob Rossi',
+        type: 'Residential',
+        segment: 'Consumer',
+        churnRisk: 'MEDIUM',
+        monthlySpendChf: 129.90
+    }),
+    (ticinoBank:Customer {
+        id: 'cust-003',
+        name: 'Ticino Bank AG',
+        type: 'Business',
+        segment: 'Enterprise',
+        churnRisk: 'HIGH',
+        monthlySpendChf: 4500.00
+    }),
+    (alpHealth:Customer {
+        id: 'cust-004',
+        name: 'Alpine Health Network',
+        type: 'Business',
+        segment: 'Enterprise',
+        churnRisk: 'MEDIUM',
+        monthlySpendChf: 7800.00
+    }),
+
+    (blueMobile:Plan {
+        id: 'plan-001',
+        name: 'blue Mobile M',
+        category: 'Mobile',
+        monthlyPriceChf: 79.90,
+        dataAllowanceGb: 50
+    }),
+    (blueInternet:Plan {
+        id: 'plan-002',
+        name: 'blue Internet L',
+        category: 'Fixed Internet',
+        monthlyPriceChf: 89.90,
+        bandwidthMbps: 1000
+    }),
+    (enterpriseConnect:Plan {
+        id: 'plan-003',
+        name: 'Enterprise Connect Plus',
+        category: 'Enterprise Connectivity',
+        monthlyPriceChf: 2500.00,
+        sla: '99.95%'
+    }),
+    (iotFleet:Plan {
+        id: 'plan-004',
+        name: 'IoT Fleet Connectivity',
+        category: 'IoT',
+        monthlyPriceChf: 1200.00,
+        sla: '99.90%'
+    }),
+
+    (subAliceMobile:Subscription {
+        id: 'sub-001',
+        status: 'ACTIVE',
+        startDate: date('2024-02-15')
+    }),
+    (subAliceInternet:Subscription {
+        id: 'sub-002',
+        status: 'ACTIVE',
+        startDate: date('2023-09-01')
+    }),
+    (subBobMobile:Subscription {
+        id: 'sub-003',
+        status: 'ACTIVE',
+        startDate: date('2025-01-10')
+    }),
+    (subBankWan:Subscription {
+        id: 'sub-004',
+        status: 'ACTIVE',
+        startDate: date('2022-05-20')
+    }),
+    (subHealthIot:Subscription {
+        id: 'sub-005',
+        status: 'ACTIVE',
+        startDate: date('2023-11-03')
+    }),
+
+    (mobile5g:Service {
+        id: 'svc-001',
+        name: '5G Mobile Access',
+        category: 'Mobile Network',
+        technology: '5G'
+    }),
+    (fiberInternet:Service {
+        id: 'svc-002',
+        name: 'Fiber Internet',
+        category: 'Fixed Broadband',
+        technology: 'FTTH'
+    }),
+    (mplsVpn:Service {
+        id: 'svc-003',
+        name: 'Enterprise MPLS VPN',
+        category: 'Enterprise Network',
+        technology: 'MPLS'
+    }),
+    (iotConnectivity:Service {
+        id: 'svc-004',
+        name: 'IoT Device Connectivity',
+        category: 'IoT Network',
+        technology: 'NB-IoT'
+    }),
+    (voice:Service {
+        id: 'svc-005',
+        name: 'Voice over LTE',
+        category: 'Voice',
+        technology: 'VoLTE'
+    }),
+
+    (iphone:Device {
+        id: 'dev-001',
+        type: 'Smartphone',
+        vendor: 'Apple',
+        model: 'iPhone 15',
+        imei: '356789012345671'
+    }),
+    (galaxy:Device {
+        id: 'dev-002',
+        type: 'Smartphone',
+        vendor: 'Samsung',
+        model: 'Galaxy S24',
+        imei: '356789012345672'
+    }),
+    (fiberRouterAlice:Device {
+        id: 'dev-003',
+        type: 'Home Router',
+        vendor: 'Swisscom',
+        model: 'Internet-Box 4'
+    }),
+    (bankCpe:Device {
+        id: 'dev-004',
+        type: 'Enterprise CPE',
+        vendor: 'Cisco',
+        model: 'ISR 4451'
+    }),
+    (healthGateway:Device {
+        id: 'dev-005',
+        type: 'IoT Gateway',
+        vendor: 'Teltonika',
+        model: 'RUTX11'
+    }),
+
+    (towerZurich:CellTower {
+        id: 'tower-zh-001',
+        name: 'ZH-Hardbrücke-5G',
+        radioTechnology: '5G',
+        status: 'ONLINE'
+    }),
+    (towerLugano:CellTower {
+        id: 'tower-ti-001',
+        name: 'TI-Lugano-Centro-5G',
+        radioTechnology: '5G',
+        status: 'DEGRADED'
+    }),
+    (towerGeneva:CellTower {
+        id: 'tower-ge-001',
+        name: 'GE-Cornavin-5G',
+        radioTechnology: '5G',
+        status: 'ONLINE'
+    }),
+
+    (routerZurich:Router {
+        id: 'router-zh-001',
+        name: 'ZH-Core-Router-01',
+        model: 'NCS 5500',
+        vendor: 'Cisco',
+        status: 'ONLINE'
+    }),
+    (routerLugano:Router {
+        id: 'router-ti-001',
+        name: 'TI-Aggregation-Router-01',
+        model: 'MX480',
+        vendor: 'Juniper',
+        status: 'DEGRADED'
+    }),
+    (routerGeneva:Router {
+        id: 'router-ge-001',
+        name: 'GE-Core-Router-01',
+        model: 'NCS 5500',
+        vendor: 'Cisco',
+        status: 'ONLINE'
+    }),
+
+    (dcZurich:DataCenter {
+        id: 'dc-zh-001',
+        name: 'Zurich Herdern Data Center',
+        tier: 'III',
+        status: 'ONLINE'
+    }),
+    (dcBern:DataCenter {
+        id: 'dc-be-001',
+        name: 'Bern Wankdorf Data Center',
+        tier: 'III',
+        status: 'ONLINE'
+    }),
+
+    (incident1:Incident {
+        id: 'inc-001',
+        status: 'OPEN',
+        severity: 'HIGH',
+        summary: 'Packet loss on Lugano aggregation router',
+        openedAt: datetime('2026-04-28T08:15:00+02:00')
+    }),
+    (incident2:Incident {
+        id: 'inc-002',
+        status: 'OPEN',
+        severity: 'MEDIUM',
+        summary: 'Degraded 5G performance in Lugano city center',
+        openedAt: datetime('2026-04-28T09:30:00+02:00')
+    }),
+    (incident3:Incident {
+        id: 'inc-003',
+        status: 'RESOLVED',
+        severity: 'LOW',
+        summary: 'Brief service interruption in Zurich fixed internet',
+        openedAt: datetime('2026-04-20T11:00:00+02:00'),
+        resolvedAt: datetime('2026-04-20T11:25:00+02:00')
+    }),
+
+    (ticket1:SupportTicket {
+        id: 'ticket-001',
+        status: 'OPEN',
+        priority: 'HIGH',
+        subject: 'VPN latency affecting payment systems',
+        satisfactionScore: 2
+    }),
+    (ticket2:SupportTicket {
+        id: 'ticket-002',
+        status: 'OPEN',
+        priority: 'MEDIUM',
+        subject: 'Mobile data unstable near Lugano center',
+        satisfactionScore: 3
+    }),
+    (ticket3:SupportTicket {
+        id: 'ticket-003',
+        status: 'CLOSED',
+        priority: 'LOW',
+        subject: 'Question about blue Mobile invoice',
+        satisfactionScore: 5
+    });
+
+
+    MATCH
+    (swisscom:Operator {id: 'op-swisscom'}),
+
+    (zurich:City {name: 'Zurich'}),
+    (geneva:City {name: 'Geneva'}),
+    (lugano:City {name: 'Lugano'}),
+
+    (alice:Customer {id: 'cust-001'}),
+    (bob:Customer {id: 'cust-002'}),
+    (ticinoBank:Customer {id: 'cust-003'}),
+    (alpHealth:Customer {id: 'cust-004'}),
+
+    (blueMobile:Plan {id: 'plan-001'}),
+    (blueInternet:Plan {id: 'plan-002'}),
+    (enterpriseConnect:Plan {id: 'plan-003'}),
+    (iotFleet:Plan {id: 'plan-004'}),
+
+    (subAliceMobile:Subscription {id: 'sub-001'}),
+    (subAliceInternet:Subscription {id: 'sub-002'}),
+    (subBobMobile:Subscription {id: 'sub-003'}),
+    (subBankWan:Subscription {id: 'sub-004'}),
+    (subHealthIot:Subscription {id: 'sub-005'}),
+
+    (mobile5g:Service {id: 'svc-001'}),
+    (fiberInternet:Service {id: 'svc-002'}),
+    (mplsVpn:Service {id: 'svc-003'}),
+    (iotConnectivity:Service {id: 'svc-004'}),
+    (voice:Service {id: 'svc-005'}),
+
+    (iphone:Device {id: 'dev-001'}),
+    (galaxy:Device {id: 'dev-002'}),
+    (fiberRouterAlice:Device {id: 'dev-003'}),
+    (bankCpe:Device {id: 'dev-004'}),
+    (healthGateway:Device {id: 'dev-005'}),
+
+    (towerZurich:CellTower {id: 'tower-zh-001'}),
+    (towerLugano:CellTower {id: 'tower-ti-001'}),
+    (towerGeneva:CellTower {id: 'tower-ge-001'}),
+
+    (routerZurich:Router {id: 'router-zh-001'}),
+    (routerLugano:Router {id: 'router-ti-001'}),
+    (routerGeneva:Router {id: 'router-ge-001'}),
+
+    (dcZurich:DataCenter {id: 'dc-zh-001'}),
+    (dcBern:DataCenter {id: 'dc-be-001'}),
+
+    (incident1:Incident {id: 'inc-001'}),
+    (incident2:Incident {id: 'inc-002'}),
+    (incident3:Incident {id: 'inc-003'}),
+
+    (ticket1:SupportTicket {id: 'ticket-001'}),
+    (ticket2:SupportTicket {id: 'ticket-002'}),
+    (ticket3:SupportTicket {id: 'ticket-003'})
+
+CREATE
+    (swisscom)-[:OPERATES_IN]->(zurich),
+    (swisscom)-[:OPERATES_IN]->(geneva),
+    (swisscom)-[:OPERATES_IN]->(lugano),
+
+    (alice)-[:LOCATED_IN]->(zurich),
+    (bob)-[:LOCATED_IN]->(lugano),
+    (ticinoBank)-[:LOCATED_IN]->(lugano),
+    (alpHealth)-[:LOCATED_IN]->(geneva),
+
+    (alice)-[:SUBSCRIBES_TO]->(subAliceMobile),
+    (alice)-[:SUBSCRIBES_TO]->(subAliceInternet),
+    (bob)-[:SUBSCRIBES_TO]->(subBobMobile),
+    (ticinoBank)-[:SUBSCRIBES_TO]->(subBankWan),
+    (alpHealth)-[:SUBSCRIBES_TO]->(subHealthIot),
+
+    (subAliceMobile)-[:USES_PLAN]->(blueMobile),
+    (subAliceInternet)-[:USES_PLAN]->(blueInternet),
+    (subBobMobile)-[:USES_PLAN]->(blueMobile),
+    (subBankWan)-[:USES_PLAN]->(enterpriseConnect),
+    (subHealthIot)-[:USES_PLAN]->(iotFleet),
+
+    (subAliceMobile)-[:USES_SERVICE]->(mobile5g),
+    (subAliceMobile)-[:USES_SERVICE]->(voice),
+    (subAliceInternet)-[:USES_SERVICE]->(fiberInternet),
+    (subBobMobile)-[:USES_SERVICE]->(mobile5g),
+    (subBankWan)-[:USES_SERVICE]->(mplsVpn),
+    (subHealthIot)-[:USES_SERVICE]->(iotConnectivity),
+
+    (alice)-[:OWNS_DEVICE]->(iphone),
+    (bob)-[:OWNS_DEVICE]->(galaxy),
+    (alice)-[:OWNS_DEVICE]->(fiberRouterAlice),
+    (ticinoBank)-[:OWNS_DEVICE]->(bankCpe),
+    (alpHealth)-[:OWNS_DEVICE]->(healthGateway),
+
+    (iphone)-[:CONNECTS_TO]->(towerZurich),
+    (galaxy)-[:CONNECTS_TO]->(towerLugano),
+    (fiberRouterAlice)-[:CONNECTS_TO]->(routerZurich),
+    (bankCpe)-[:CONNECTS_TO]->(routerLugano),
+    (healthGateway)-[:CONNECTS_TO]->(towerGeneva),
+
+    (mobile5g)-[:DELIVERED_BY]->(towerZurich),
+    (mobile5g)-[:DELIVERED_BY]->(towerLugano),
+    (mobile5g)-[:DELIVERED_BY]->(towerGeneva),
+    (voice)-[:DELIVERED_BY]->(towerZurich),
+    (voice)-[:DELIVERED_BY]->(towerLugano),
+    (fiberInternet)-[:DELIVERED_BY]->(routerZurich),
+    (mplsVpn)-[:DELIVERED_BY]->(routerLugano),
+    (iotConnectivity)-[:DELIVERED_BY]->(towerGeneva),
+
+    (towerZurich)-[:CONNECTED_TO]->(routerZurich),
+    (towerLugano)-[:CONNECTED_TO]->(routerLugano),
+    (towerGeneva)-[:CONNECTED_TO]->(routerGeneva),
+
+    (routerZurich)-[:LOCATED_IN]->(dcZurich),
+    (routerLugano)-[:LOCATED_IN]->(dcBern),
+    (routerGeneva)-[:LOCATED_IN]->(dcBern),
+
+    (incident1)-[:AFFECTS]->(routerLugano),
+    (incident1)-[:AFFECTS]->(mplsVpn),
+    (incident2)-[:AFFECTS]->(towerLugano),
+    (incident2)-[:AFFECTS]->(mobile5g),
+    (incident3)-[:AFFECTS]->(fiberInternet),
+
+    (ticinoBank)-[:HAS_TICKET]->(ticket1),
+    (bob)-[:HAS_TICKET]->(ticket2),
+    (alice)-[:HAS_TICKET]->(ticket3),
+
+    (ticket1)-[:RELATED_TO]->(incident1),
+    (ticket2)-[:RELATED_TO]->(incident2),
+    (ticket3)-[:RELATED_TO]->(incident3);
